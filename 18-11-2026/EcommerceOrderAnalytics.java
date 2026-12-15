@@ -1,5 +1,4 @@
-package day03_18_11;
-
+﻿
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +25,7 @@ public class EcommerceOrderAnalytics {
                 new Order("ORD-106", "Ananya", "Study Desk", "Furniture", 12000.0, "DELIVERED", "Hyderabad")
         );
 
-        System.out.println("--- 1. High-Value Delivered Orders (> ₹5000) ---");
+        System.out.println("--- 1. High-Value Delivered Orders (> â‚¹5000) ---");
         orders.stream()
                 .filter(o -> o.amount() > 5000 && "DELIVERED".equalsIgnoreCase(o.status()))
                 .forEach(System.out::println);
@@ -34,7 +33,7 @@ public class EcommerceOrderAnalytics {
         System.out.println("\n--- 2. Orders Sorted by Amount (High to Low) ---");
         orders.stream()
                 .sorted(Comparator.comparingDouble(Order::amount).reversed())
-                .forEach(o -> System.out.println(o.orderId() + " | " + o.product() + " | ₹" + o.amount()));
+                .forEach(o -> System.out.println(o.orderId() + " | " + o.product() + " | â‚¹" + o.amount()));
 
         Order highest = orders.stream()
                 .max(Comparator.comparingDouble(Order::amount))
@@ -43,15 +42,15 @@ public class EcommerceOrderAnalytics {
                 .min(Comparator.comparingDouble(Order::amount))
                 .orElseThrow();
         System.out.println("\n--- 3. Highest & Lowest Order ---");
-        System.out.println("Highest: " + highest.product() + " (₹" + highest.amount() + ")");
-        System.out.println("Lowest : " + lowest.product() + " (₹" + lowest.amount() + ")");
+        System.out.println("Highest: " + highest.product() + " (â‚¹" + highest.amount() + ")");
+        System.out.println("Lowest : " + lowest.product() + " (â‚¹" + lowest.amount() + ")");
 
         double totalSales = orders.stream()
                 .filter(o -> !"CANCELLED".equalsIgnoreCase(o.status()))
                 .mapToDouble(Order::amount)
                 .sum();
         System.out.println("\n--- 4. Total Active Sales ---");
-        System.out.println("Total Sales: ₹" + totalSales);
+        System.out.println("Total Sales: â‚¹" + totalSales);
 
         long totalCount = orders.stream().count();
         Map<String, Long> countByStatus = orders.stream()
@@ -75,6 +74,6 @@ public class EcommerceOrderAnalytics {
                 .mapToDouble(Order::amount)
                 .average()
                 .orElse(0.0);
-        System.out.printf("%n--- 7. Average Order Amount ---%nAverage: ₹%.2f%n", avgAmount);
+        System.out.printf("%n--- 7. Average Order Amount ---%nAverage: â‚¹%.2f%n", avgAmount);
     }
 }

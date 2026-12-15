@@ -1,5 +1,4 @@
-package Day_01;
-
+﻿
 import java.security.SecureRandom;
 
 public class OtpGenerator {

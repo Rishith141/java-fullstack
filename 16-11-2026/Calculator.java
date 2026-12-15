@@ -1,5 +1,4 @@
-package Day_01;
-
+﻿
 public class Calculator {
 
     static int add(int a, int b) {

@@ -1,5 +1,4 @@
-package Day02_17_11;
-
+﻿
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
@@ -59,12 +58,12 @@ public class ShoppingBillingApp {
         BigDecimal discount = discountAmount.apply(grossTotal);
         BigDecimal finalPayable = finalPayableCalculator.apply(grossTotal);
 
-        System.out.println("Unit Price      : ₹" + unitPrice);
+        System.out.println("Unit Price      : â‚¹" + unitPrice);
         System.out.println("Quantity        : " + quantity);
-        System.out.println("Base Total      : ₹" + baseTotal);
-        System.out.println("18% GST         : ₹" + gst);
-        System.out.println("Gross Total     : ₹" + grossTotal);
-        System.out.println("10% Discount    : ₹" + discount);
-        System.out.println("Final Payable   : ₹" + finalPayable);
+        System.out.println("Base Total      : â‚¹" + baseTotal);
+        System.out.println("18% GST         : â‚¹" + gst);
+        System.out.println("Gross Total     : â‚¹" + grossTotal);
+        System.out.println("10% Discount    : â‚¹" + discount);
+        System.out.println("Final Payable   : â‚¹" + finalPayable);
     }
 }
